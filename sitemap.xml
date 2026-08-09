@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+    <loc>https://hmzeta.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://hmzeta.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hmzeta.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hmzeta.github.io/"/>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://hmzeta.github.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://hmzeta.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hmzeta.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hmzeta.github.io/"/>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://hmzeta.github.io/turni-guardia-medica.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://hmzeta.github.io/turni-guardia-medica.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hmzeta.github.io/en/turni-guardia-medica.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hmzeta.github.io/turni-guardia-medica.html"/>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://hmzeta.github.io/en/turni-guardia-medica.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://hmzeta.github.io/turni-guardia-medica.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hmzeta.github.io/en/turni-guardia-medica.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hmzeta.github.io/turni-guardia-medica.html"/>
+    <priority>0.8</priority>
+  </url>
+
+</urlset>
