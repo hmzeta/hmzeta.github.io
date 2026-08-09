@@ -373,8 +373,12 @@
             </li>
           </ul>
 
+          <!-- action and method keep the form working with JavaScript off:
+               in that case Formspree shows the confirmation on its own page. -->
           <form class="modulo" data-modulo
-                data-endpoint=""
+                action="https://formspree.io/f/xjybywpp"
+                method="POST"
+                data-endpoint="https://formspree.io/f/xjybywpp"
                 data-posta="ettalibi.dev@gmail.com"
                 data-oggetto="Message from the site"
                 data-vuoto="Please fill in name, email and message."
@@ -382,9 +386,10 @@
                 data-in-corso="Sending…"
                 data-inviato="Message sent. I will get back to you as soon as I can."
                 data-fallito="Sending failed. Write to ettalibi.dev@gmail.com.">
+            <input type="hidden" name="_subject" value="Message from hmzeta.github.io">
             <div class="campo">
               <label for="nome">Name</label>
-              <input type="text" id="nome" name="nome" autocomplete="name" required>
+              <input type="text" id="nome" name="name" autocomplete="name" required>
             </div>
             <div class="campo">
               <label for="email">Email</label>
@@ -392,13 +397,17 @@
             </div>
             <div class="campo">
               <label for="messaggio">Message</label>
-              <textarea id="messaggio" name="messaggio" required></textarea>
+              <textarea id="messaggio" name="message" required></textarea>
+            </div>
+            <div class="trappola" aria-hidden="true">
+              <label for="citta">Do not fill in this field</label>
+              <input type="text" id="citta" name="_gotcha" tabindex="-1" autocomplete="off">
             </div>
             <p class="esito" data-esito hidden></p>
             <p><button type="submit" class="tasto" data-invio>Send</button></p>
             <p class="modulo__nota">
-              This form opens your own mail client with the message ready to send: nothing is
-              collected by this site.
+              The message goes through Formspree and reaches me by email: nothing is kept on this
+              site. If you prefer, write straight to ettalibi.dev@gmail.com.
             </p>
           </form>
 

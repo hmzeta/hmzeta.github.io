@@ -162,9 +162,9 @@
       evento.preventDefault();
 
       var dati = new FormData(modulo);
-      var nome = (dati.get('nome') || '').trim();
+      var nome = (dati.get('name') || '').trim();
       var posta = (dati.get('email') || '').trim();
-      var testo = (dati.get('messaggio') || '').trim();
+      var testo = (dati.get('message') || '').trim();
 
       if (!nome || !posta || !testo) {
         mostra('errore', modulo.dataset.vuoto);
@@ -191,9 +191,26 @@
         body: dati
       })
         .then(function (risposta) {
-          if (!risposta.ok) throw new Error(risposta.status);
-          modulo.reset();
-          mostra('ok', modulo.dataset.inviato);
+          return risposta
+            .json()
+            .catch(function () {
+              return {};
+            })
+            .then(function (corpo) {
+              if (risposta.ok) {
+                modulo.reset();
+                mostra('ok', modulo.dataset.inviato);
+                return;
+              }
+              /* Formspree spiega cosa non va: meglio la sua frase della mia generica */
+              var spiegazione = (corpo.errors || [])
+                .map(function (e) {
+                  return e.message;
+                })
+                .filter(Boolean)
+                .join('. ');
+              mostra('errore', spiegazione || modulo.dataset.fallito);
+            });
         })
         .catch(function () {
           mostra('errore', modulo.dataset.fallito);

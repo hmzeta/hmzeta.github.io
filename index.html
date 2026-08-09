@@ -381,8 +381,12 @@
             </li>
           </ul>
 
+          <!-- action e method fanno funzionare il modulo anche a JavaScript spento:
+               in quel caso la conferma la mostra Formspree su una sua pagina. -->
           <form class="modulo" data-modulo
-                data-endpoint=""
+                action="https://formspree.io/f/xjybywpp"
+                method="POST"
+                data-endpoint="https://formspree.io/f/xjybywpp"
                 data-posta="ettalibi.dev@gmail.com"
                 data-oggetto="Messaggio dal sito"
                 data-vuoto="Compila nome, email e messaggio."
@@ -390,9 +394,10 @@
                 data-in-corso="Invio…"
                 data-inviato="Messaggio inviato. Ti rispondo appena posso."
                 data-fallito="L'invio non è riuscito. Scrivimi a ettalibi.dev@gmail.com.">
+            <input type="hidden" name="_subject" value="Messaggio da hmzeta.github.io">
             <div class="campo">
               <label for="nome">Nome</label>
-              <input type="text" id="nome" name="nome" autocomplete="name" required>
+              <input type="text" id="nome" name="name" autocomplete="name" required>
             </div>
             <div class="campo">
               <label for="email">Email</label>
@@ -400,13 +405,17 @@
             </div>
             <div class="campo">
               <label for="messaggio">Messaggio</label>
-              <textarea id="messaggio" name="messaggio" required></textarea>
+              <textarea id="messaggio" name="message" required></textarea>
+            </div>
+            <div class="trappola" aria-hidden="true">
+              <label for="citta">Non compilare questo campo</label>
+              <input type="text" id="citta" name="_gotcha" tabindex="-1" autocomplete="off">
             </div>
             <p class="esito" data-esito hidden></p>
             <p><button type="submit" class="tasto" data-invio>Invia</button></p>
             <p class="modulo__nota">
-              Il modulo apre il tuo programma di posta con il messaggio già scritto: nulla viene
-              raccolto da questo sito.
+              Il messaggio passa da Formspree e mi arriva per email: su questo sito non resta
+              nulla. Se preferisci, scrivimi direttamente a ettalibi.dev@gmail.com.
             </p>
           </form>
 

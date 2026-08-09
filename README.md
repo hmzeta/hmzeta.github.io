@@ -33,9 +33,18 @@ scelta, salvata in `localStorage`.
 
 ## Il modulo dei contatti
 
-GitHub Pages serve solo file statici, quindi il modulo apre il programma di posta con il
-messaggio già scritto. Per farlo partire da un servizio esterno basta valorizzare
-`data-endpoint` sul `<form>` in entrambe le lingue e aggiornare la nota sotto il modulo.
+GitHub Pages serve solo file statici, quindi il modulo passa da [Formspree](https://formspree.io).
+
+Il `<form>` ha `action` e `method`, così funziona anche a JavaScript spento: in quel caso è
+Formspree a mostrare la conferma su una sua pagina. Con JavaScript attivo `site.js` intercetta
+l'invio, chiama lo stesso endpoint in AJAX e mostra esito e errori dentro la pagina, senza farla
+ricaricare.
+
+Un campo `_gotcha` fuori schermo fa da esca per i robot: se risulta compilato, Formspree scarta
+l'invio in silenzio.
+
+Per cambiare endpoint si aggiornano `action` e `data-endpoint` sul `<form>` in entrambe le lingue.
+Con `data-endpoint` vuoto il modulo ripiega sull'apertura del programma di posta.
 
 ## Caratteri
 

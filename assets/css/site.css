@@ -872,6 +872,16 @@ hr { display: none; }
 .campo input:focus-visible,
 .campo textarea:focus-visible { border-color: var(--fuoco); }
 
+/* Esca per i robot: fuori dallo schermo ma non display:none, cosi' chi compila
+   i moduli in automatico ci casca. Fuori dal giro della tastiera e dei lettori. */
+.trappola {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .modulo__nota {
   font-family: var(--font-dati);
   font-size: 0.6875rem;
