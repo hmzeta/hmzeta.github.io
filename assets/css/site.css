@@ -492,7 +492,9 @@ hr { display: none; }
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem var(--passo-2);
-  margin-top: var(--passo-3);
+  margin: var(--passo-3) 0 0;
+  padding: 0;
+  list-style: none;
   font-family: var(--font-dati);
   font-size: 0.6875rem;
   color: var(--inchiostro-2);
@@ -502,13 +504,6 @@ hr { display: none; }
   display: flex;
   align-items: center;
   gap: 0.45rem;
-}
-
-.legenda ul,
-.legenda {
-  list-style: none;
-  margin: 0;
-  padding: 0;
 }
 
 .pastiglia {
