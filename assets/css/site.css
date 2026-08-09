@@ -210,6 +210,22 @@ hr { display: none; }
   text-wrap: wrap;
 }
 
+/* Targhetta di sezione, nella colonna di sinistra. Classe propria e non
+   `.etichetta` con un ritocco sopra: e' un titolo, ha dimensione e colore suoi,
+   e nessuna regola deve poterglieli cambiare per specificita'. */
+.targa {
+  font-family: var(--font-dati);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--inchiostro);
+  margin: 0;
+  overflow-wrap: normal;
+  text-wrap: wrap;
+}
+
 /* Il motivo della griglia torna come separatore: sette tacche, la settimana. */
 /* Sette segmenti, come le colonne del prospetto: il separatore ripete
    il ritmo della griglia invece di essere una riga qualunque. */
@@ -565,8 +581,28 @@ hr { display: none; }
 
 @media (min-width: 56rem) {
   .sezione {
-    grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+    /* la colonna tiene la targhetta piu' lunga su una riga sola */
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
     gap: var(--passo-4);
+  }
+
+  /* La colonna di sinistra e' l'intestazione di riga del prospetto, quella che
+     su un foglio di calcolo si blocca per restare leggibile mentre si scorre.
+     Qui fa lo stesso: la targhetta accompagna la sezione fino alla fine.
+     `align-self: start` le toglie l'altezza dell'intera riga, senza la quale
+     non avrebbe spazio in cui scorrere. */
+  .targa {
+    position: sticky;
+    top: var(--passo-3);
+    align-self: start;
+  }
+
+  .targa::after {
+    content: '';
+    display: block;
+    height: 1px;
+    margin-top: 0.6rem;
+    background: var(--filo-forte);
   }
 }
 
