@@ -572,10 +572,8 @@ hr { display: none; }
 
 .sezione__corpo { min-width: 0; }
 
-.sezione h2 {
-  font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.8rem);
-  margin-bottom: var(--passo-2);
-}
+/* Niente regola su `.sezione h2`: batterebbe `.etichetta` per specificita' e
+   gonfierebbe le targhette di sezione fino a farle uscire dalla loro colonna. */
 
 /* --- progetti ------------------------------------------------------------ */
 
