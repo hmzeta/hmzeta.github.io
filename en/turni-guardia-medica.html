@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Medical On-Call Rota — Hamza Ettalibi</title>
+<title>Medical On-Call Rota - Hamza Ettalibi</title>
 <meta name="description" content="A web application in production that generates the monthly shift rota for a medical on-call district: 7 sites, around 33 doctors, in use since August 2026.">
 <link rel="canonical" href="https://hmzeta.github.io/en/turni-guardia-medica.html">
 <link rel="alternate" hreflang="it" href="https://hmzeta.github.io/turni-guardia-medica.html">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://hmzeta.github.io/en/turni-guardia-medica.html">
-<meta property="og:title" content="Medical On-Call Rota — Hamza Ettalibi">
+<meta property="og:title" content="Medical On-Call Rota - Hamza Ettalibi">
 <meta property="og:description" content="A web application in production that generates the monthly shift rota for a medical on-call district: 7 sites, around 33 doctors, in use since August 2026.">
 <meta property="og:image" content="https://hmzeta.github.io/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,6 +22,9 @@
 
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/icona.png">
+
+<meta name="theme-color" content="#eef1f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10161a" media="(prefers-color-scheme: dark)">
 
 <link rel="preload" href="../assets/fonts/archivo-exp.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/sourceserif4.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,6 +39,13 @@
         : window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.dataset.tema = scuro ? 'scuro' : 'chiaro';
     } catch (e) {}
+
+    if (
+      'IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      document.documentElement.setAttribute('data-anima', '');
+    }
   })();
 </script>
 </head>
@@ -124,7 +134,9 @@
     <section class="sezione" aria-labelledby="t-come">
       <h2 class="targa" id="t-come">How it is built</h2>
       <div class="sezione__corpo prosa">
-        <p class="pila">Next.js 14 (App Router) · React · Supabase (PostgreSQL) · Vercel · Node.js</p>
+        <ul class="targhette">
+          <li>Next.js 14 (App Router)</li><li>React</li><li>Supabase (PostgreSQL)</li><li>Vercel</li><li>Node.js</li>
+        </ul>
         <p>
           The assignment logic lives in a module of pure computation, with no access to the
           database or the network. That is why the <strong>176 automated tests</strong> run in
@@ -143,7 +155,7 @@
         <div class="riquadro">
           <p>
             The code and the inner workings stay private. The application holds the records of
-            real doctors — names, emails, phone numbers — and the project is being considered for
+            real doctors (names, emails, phone numbers) and the project is being considered for
             use beyond the district it was built for.
           </p>
           <p>
@@ -162,7 +174,7 @@
 
 <footer class="chiusura">
   <div class="wrap chiusura__riga">
-    <span>© <span data-anno>2026</span> Hamza Ettalibi — Modena, Italy</span>
+    <span>© <span data-anno>2026</span> Hamza Ettalibi, Modena, Italy</span>
     <span><a href="/en/">Back to home</a></span>
   </div>
 </footer>

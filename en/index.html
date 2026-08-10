@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hamza Ettalibi — Junior full stack developer, Modena</title>
+<title>Hamza Ettalibi - Junior full stack developer, Modena</title>
 <meta name="description" content="Junior full stack developer in Modena, Italy. I work on web business applications in production with Laravel, React and Angular, and I built the app that generates the shift rota for a medical on-call district.">
 <link rel="canonical" href="https://hmzeta.github.io/en/">
 <link rel="alternate" hreflang="it" href="https://hmzeta.github.io/">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="it_IT">
 <meta property="og:url" content="https://hmzeta.github.io/en/">
-<meta property="og:title" content="Hamza Ettalibi — Junior full stack developer">
+<meta property="og:title" content="Hamza Ettalibi - Junior full stack developer">
 <meta property="og:description" content="I write software for problems I have seen up close. Web business applications in production, and an app that generates the shift rota for a medical on-call district.">
 <meta property="og:image" content="https://hmzeta.github.io/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,6 +23,9 @@
 
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/icona.png">
+
+<meta name="theme-color" content="#eef1f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10161a" media="(prefers-color-scheme: dark)">
 
 <link rel="preload" href="../assets/fonts/archivo-exp.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/sourceserif4.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,6 +41,16 @@
         : window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.dataset.tema = scuro ? 'scuro' : 'chiaro';
     } catch (e) {}
+
+    /* sections fade in on scroll only where the browser can observe
+       intersections and nobody asked for less motion; the attribute goes on
+       before the first paint, or the page would be seen disappearing */
+    if (
+      'IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      document.documentElement.setAttribute('data-anima', '');
+    }
   })();
 </script>
 
@@ -69,6 +82,11 @@
 <header class="testata">
   <div class="wrap testata__riga">
     <a class="marchio" href="/en/">Hamza Ettalibi</a>
+    <nav class="mappa" data-mappa aria-label="Page sections">
+      <a href="#progetti">Projects</a>
+      <a href="#lavoro">Experience</a>
+      <a href="#contatti">Contact</a>
+    </nav>
     <div class="strumenti">
       <p class="lingua">
         <a href="/" hreflang="it" lang="it">IT</a>
@@ -87,17 +105,14 @@
 
   <div class="wrap">
     <div class="apertura">
-      <div>
-        <p class="etichetta apertura__occhiello">
-          <span class="pallino" aria-hidden="true"></span>
-          Junior full stack developer · Modena, Italy
-        </p>
-        <h1>I write software for problems I have seen up close.</h1>
+      <p class="etichetta apertura__occhiello">Junior full stack developer · Modena, Italy</p>
+
+      <h1 class="apertura__titolo">I write software for problems I have seen up close.</h1>
+
+      <div class="apertura__colonna">
         <p class="apertura__testo">
-          By day I work on web business applications in production — Laravel and React on one
-          side, Angular on the other — for clients who use them every day. Outside working hours
-          I designed and shipped <strong>the application that generates the shift rota for a
-          medical on-call district</strong>, replacing a spreadsheet filled in by hand.
+          Web business applications by day. Outside working hours, <strong>the app that generates
+          the rota for a medical on-call district</strong>.
         </p>
         <div class="azioni">
           <a class="tasto" href="#contatti">Get in touch</a>
@@ -131,7 +146,9 @@
         </ul>
 
         <p class="prospetto__conti" data-conti aria-live="polite">
-          <span><b data-conto="coperto">29</b> covered · <b data-conto="scoperto">2</b> uncovered · <b data-conto="chiusa">4</b> closed</span>
+          <span><b data-conto="coperto">29</b> covered</span>
+          <span><b data-conto="scoperto">2</b> uncovered</span>
+          <span><b data-conto="chiusa">4</b> closed</span>
           <span>35 cells</span>
         </p>
 
@@ -155,7 +172,9 @@
           <div class="ritratto__testo">
             <p>
               I am finishing a computer science degree at the University of Modena and Reggio
-              Emilia, and I work as a junior full stack developer at TAG DATA, in Carpi.
+              Emilia, and I work as a junior full stack developer at TAG DATA, in Carpi: web business
+              applications in production, Laravel and React on one side, Angular on the other,
+              for clients who use them every day.
             </p>
             <p>
               Before programming I spent two years in quality control for medical devices. It
@@ -164,7 +183,7 @@
             </p>
             <p>
               I learn quickly, and I compare my solutions with my colleagues to find better
-              approaches — it is the fastest way to improve.
+              approaches. It is the fastest way to improve.
             </p>
           </div>
         </div>
@@ -173,7 +192,7 @@
 
     <div class="tacche" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
-    <section class="sezione" aria-labelledby="t-progetti">
+    <section class="sezione" id="progetti" aria-labelledby="t-progetti">
       <h2 class="targa" id="t-progetti">Projects</h2>
       <div class="sezione__corpo">
         <ul class="progetti">
@@ -194,7 +213,9 @@
               <li><b>176</b> automated tests</li>
               <li>in use since <b>August 2026</b></li>
             </ul>
-            <p class="pila">Next.js · React · Supabase (PostgreSQL) · Vercel · Node.js</p>
+            <ul class="targhette">
+              <li>Next.js</li><li>React</li><li>Supabase (PostgreSQL)</li><li>Vercel</li><li>Node.js</li>
+            </ul>
             <p class="collegamenti">
               <a href="turni-guardia-medica.html">Project page</a>
               <a href="https://turni-guardia-medica.vercel.app" rel="noopener">Application</a>
@@ -210,7 +231,7 @@
               the requested type, checked across every hour in the slot. Abstract class
               hierarchy, generic container, saving on a separate thread.
             </p>
-            <p class="pila">Java · Swing</p>
+            <ul class="targhette"><li>Java</li><li>Swing</li></ul>
             <p class="collegamenti">
               <a href="https://github.com/hmzeta/gestione-aule-java" rel="noopener">Code</a>
             </p>
@@ -224,7 +245,7 @@
               Snake with no game engine: game loop, input handling and rendering written by hand,
               to understand up close how a program that draws to the screen holds together.
             </p>
-            <p class="pila">C++ · SDL2</p>
+            <ul class="targhette"><li>C++</li><li>SDL2</li></ul>
             <p class="collegamenti">
               <a href="https://github.com/hmzeta/snake-sdl2" rel="noopener">Code</a>
             </p>
@@ -236,39 +257,39 @@
 
     <div class="tacche" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
-    <section class="sezione" aria-labelledby="t-lavoro">
+    <section class="sezione" id="lavoro" aria-labelledby="t-lavoro">
       <h2 class="targa" id="t-lavoro">Experience</h2>
       <div class="sezione__corpo">
         <ul class="percorso">
-          <li class="tappa">
-            <p class="tappa__quando">May 2026 — present</p>
+          <li class="tappa tappa--ora">
+            <p class="tappa__quando">May 2026, ongoing</p>
             <p class="tappa__cosa">
               <b>Junior full stack developer</b>
-              <span>TAG DATA Srl — Carpi, Italy. Web business applications in production: new
+              <span>TAG DATA Srl, Carpi, Italy. Web business applications in production: new
               features agreed with the client, corrective and evolutionary maintenance, work on
               legacy codebases, deployment on AWS EC2 and testing with PHPUnit.</span>
             </p>
           </li>
           <li class="tappa">
-            <p class="tappa__quando">Sep 2022 — Sep 2023</p>
+            <p class="tappa__quando">Sep 2022 - Sep 2023</p>
             <p class="tappa__cosa">
               <b>Quality control operator, medical devices</b>
-              <span>Elcam Medical — Carpi, Italy. Quality control on medical devices and handling
+              <span>Elcam Medical, Carpi, Italy. Quality control on medical devices and handling
               of non-conformities.</span>
             </p>
           </li>
           <li class="tappa">
-            <p class="tappa__quando">Mar 2022 — Jun 2022</p>
+            <p class="tappa__quando">Mar 2022 - Jun 2022</p>
             <p class="tappa__cosa">
               <b>Intern, health, safety and environment</b>
-              <span>Fresenius Kabi Italia — Mirandola, Italy.</span>
+              <span>Fresenius Kabi Italia, Mirandola, Italy.</span>
             </p>
           </li>
           <li class="tappa">
-            <p class="tappa__quando">Sep 2021 — Oct 2021</p>
+            <p class="tappa__quando">Sep 2021 - Oct 2021</p>
             <p class="tappa__cosa">
               <b>Quality assurance intern</b>
-              <span>Dinamica Generale — Poggio Rusco, Italy. Process, machine and software
+              <span>Dinamica Generale, Poggio Rusco, Italy. Process, machine and software
               validation.</span>
             </p>
           </li>
@@ -280,33 +301,33 @@
       <h2 class="targa" id="t-formazione">Education</h2>
       <div class="sezione__corpo">
         <ul class="percorso">
-          <li class="tappa">
-            <p class="tappa__quando">2023 — 2026</p>
+          <li class="tappa tappa--ora">
+            <p class="tappa__quando">2023 - 2026</p>
             <p class="tappa__cosa">
               <b>BSc in Computer Science and Technology</b>
-              <span>University of Modena and Reggio Emilia — expected December 2026.</span>
+              <span>University of Modena and Reggio Emilia. Expected December 2026.</span>
             </p>
           </li>
           <li class="tappa">
             <p class="tappa__quando">2025</p>
             <p class="tappa__cosa">
-              <b>Umana Academy ICT — Software Developer for Industry</b>
+              <b>Umana Academy ICT, Software Developer for Industry</b>
               <span>Two months on software development and programming logic, with team
               projects.</span>
             </p>
           </li>
           <li class="tappa">
-            <p class="tappa__quando">2020 — 2022</p>
+            <p class="tappa__quando">2020 - 2022</p>
             <p class="tappa__cosa">
               <b>Higher Technical Diploma in Biomedical Technology</b>
-              <span>ITS «Nuove Tecnologie della Vita» — Mirandola, Italy.</span>
+              <span>ITS «Nuove Tecnologie della Vita», Mirandola, Italy.</span>
             </p>
           </li>
           <li class="tappa">
             <p class="tappa__quando">2017</p>
             <p class="tappa__cosa">
               <b>Scientific high school diploma, applied sciences</b>
-              <span>Istituto Corni — Modena, Italy.</span>
+              <span>Istituto Corni, Modena, Italy.</span>
             </p>
           </li>
         </ul>
@@ -321,27 +342,75 @@
         <dl class="competenze">
           <div class="competenza">
             <dt class="tappa__quando">Languages</dt>
-            <dd>PHP · JavaScript · TypeScript · Java · Python · C/C++ · SQL</dd>
+            <dd>
+              <ul class="targhette">
+                <li>PHP</li>
+                <li>JavaScript</li>
+                <li>TypeScript</li>
+                <li>Java</li>
+                <li>Python</li>
+                <li>C/C++</li>
+                <li>SQL</li>
+              </ul>
+            </dd>
           </div>
           <div class="competenza">
             <dt class="tappa__quando">Frameworks</dt>
-            <dd>Laravel · React · Angular · Next.js · Inertia.js · Django · Node.js</dd>
+            <dd>
+              <ul class="targhette">
+                <li>Laravel</li>
+                <li>React</li>
+                <li>Angular</li>
+                <li>Next.js</li>
+                <li>Inertia.js</li>
+                <li>Django</li>
+                <li>Node.js</li>
+              </ul>
+            </dd>
           </div>
           <div class="competenza">
             <dt class="tappa__quando">Databases</dt>
-            <dd>MySQL · PostgreSQL (Supabase) · SQLite</dd>
+            <dd>
+              <ul class="targhette">
+                <li>MySQL</li>
+                <li>PostgreSQL (Supabase)</li>
+                <li>SQLite</li>
+              </ul>
+            </dd>
           </div>
           <div class="competenza">
             <dt class="tappa__quando">Infrastructure</dt>
-            <dd>Docker · AWS EC2 · Linux · Git · Vite · Vercel</dd>
+            <dd>
+              <ul class="targhette">
+                <li>Docker</li>
+                <li>AWS EC2</li>
+                <li>Linux</li>
+                <li>Git</li>
+                <li>Vite</li>
+                <li>Vercel</li>
+              </ul>
+            </dd>
           </div>
           <div class="competenza">
             <dt class="tappa__quando">Testing, method</dt>
-            <dd>PHPUnit · automated tests · technical documentation · code review</dd>
+            <dd>
+              <ul class="targhette">
+                <li>PHPUnit</li>
+                <li>automated tests</li>
+                <li>technical documentation</li>
+                <li>code review</li>
+              </ul>
+            </dd>
           </div>
           <div class="competenza">
             <dt class="tappa__quando">Spoken</dt>
-            <dd>Italian (native) · Arabic (native) · English (B2/C1)</dd>
+            <dd>
+              <ul class="targhette">
+                <li>Italian (native)</li>
+                <li>Arabic (native)</li>
+                <li>English (B2/C1)</li>
+              </ul>
+            </dd>
           </div>
         </dl>
       </div>
@@ -369,7 +438,7 @@
             </li>
             <li class="recapito">
               <span class="etichetta">Based in</span>
-              <span>Modena, Italy — available locally and remotely</span>
+              <span>Modena, Italy. Available locally and remotely.</span>
             </li>
           </ul>
 
@@ -420,7 +489,7 @@
 
 <footer class="chiusura">
   <div class="wrap chiusura__riga">
-    <span>© <span data-anno>2026</span> Hamza Ettalibi — Modena, Italy</span>
+    <span>© <span data-anno>2026</span> Hamza Ettalibi, Modena, Italy</span>
     <span>
       <a href="https://github.com/hmzeta/hmzeta.github.io" rel="noopener">Source of this site</a>
     </span>

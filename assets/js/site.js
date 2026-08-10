@@ -1,6 +1,6 @@
 /* Hamza Ettalibi — portfolio
-   Tre comportamenti, nient'altro: il tema, il prospetto di apertura e il
-   modulo dei contatti. */
+   Il tema, la testata, il prospetto di apertura, l'entrata delle sezioni, la
+   mappa nella testata e il modulo dei contatti. Nient'altro. */
 
 (function () {
   'use strict';
@@ -14,6 +14,16 @@
      prima visita fisserebbe per sempre il tema del sistema di quel momento. */
   function applicaTema(tema, salva) {
     radice.dataset.tema = tema;
+
+    /* La barra del browser prende il colore della carta. Il valore si legge
+       dal foglio di stile invece di riscriverlo qui: i colori stanno in un
+       posto solo. */
+    var carta = getComputedStyle(radice).getPropertyValue('--carta').trim();
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+      meta.removeAttribute('media');
+      if (carta) meta.setAttribute('content', carta);
+    });
+
     if (salva) {
       try {
         localStorage.setItem('tema', tema);
@@ -46,6 +56,105 @@
     } catch (err) {}
     if (!scelto) applicaTema(e.matches ? 'scuro' : 'chiaro', false);
   });
+
+  /* --- testata -----------------------------------------------------------
+     La testata e' appiccicata in alto: la sua altezza serve al foglio di
+     stile per fermare i salti agli ancoraggi e le targhette di sezione al
+     punto giusto. Misurarla e' piu' onesto che scriverne una a mano. */
+
+  var testata = document.querySelector('.testata');
+
+  if (testata) {
+    var misuraTestata = function () {
+      radice.style.setProperty('--testata-h', testata.offsetHeight + 'px');
+    };
+
+    misuraTestata();
+
+    if (window.ResizeObserver) {
+      new ResizeObserver(misuraTestata).observe(testata);
+    } else {
+      window.addEventListener('resize', misuraTestata);
+    }
+  }
+
+  /* --- entrata delle sezioni ---------------------------------------------
+     `data-anima` e' gia' sulla radice dalla testa della pagina, prima del
+     primo disegno. Qui si scoprono le sezioni via via che entrano. Se
+     qualcosa va storto l'attributo se ne va e la pagina resta intera. */
+
+  if (radice.hasAttribute('data-anima')) {
+    try {
+      var daScoprire = document.querySelectorAll('main .sezione, main .numeri, main .progetto');
+
+      var entrata = new IntersectionObserver(
+        function (voci) {
+          voci.forEach(function (voce) {
+            if (!voce.isIntersecting) return;
+            voce.target.classList.add('dentro');
+            entrata.unobserve(voce.target);
+          });
+        },
+        { rootMargin: '0px 0px -12% 0px', threshold: 0.05 }
+      );
+
+      daScoprire.forEach(function (nodo) {
+        /* Quello che e' gia' nello schermo al caricamento si scopre subito,
+           senza aspettare il primo giro dell'osservatore: l'animazione e' la
+           stessa, ma nessuno rischia di trovarsi davanti una pagina vuota se
+           quel giro tarda o non arriva. */
+        if (nodo.getBoundingClientRect().top < window.innerHeight) {
+          nodo.classList.add('dentro');
+          return;
+        }
+        entrata.observe(nodo);
+      });
+    } catch (e) {
+      radice.removeAttribute('data-anima');
+    }
+  }
+
+  /* --- mappa nella testata -----------------------------------------------
+     Segna la sezione che si sta leggendo. La fascia stretta al centro dello
+     schermo fa in modo che ne risulti una sola per volta; fuori dalle
+     sezioni resta segnata l'ultima, invece di spegnersi a ogni margine. */
+
+  var mappa = document.querySelector('[data-mappa]');
+
+  if (mappa && 'IntersectionObserver' in window) {
+    var voci = Array.prototype.slice.call(mappa.querySelectorAll('a[href^="#"]'));
+
+    var sezioni = voci
+      .map(function (voce) {
+        return document.getElementById(voce.getAttribute('href').slice(1));
+      })
+      .filter(Boolean);
+
+    if (sezioni.length) {
+      var segna = function (id) {
+        voci.forEach(function (voce) {
+          if (voce.getAttribute('href') === '#' + id) {
+            voce.setAttribute('aria-current', 'true');
+          } else {
+            voce.removeAttribute('aria-current');
+          }
+        });
+      };
+
+      var spia = new IntersectionObserver(
+        function (incroci) {
+          incroci.forEach(function (incrocio) {
+            if (incrocio.isIntersecting) segna(incrocio.target.id);
+          });
+        },
+        { rootMargin: '-35% 0px -55% 0px' }
+      );
+
+      sezioni.forEach(function (sezione) {
+        spia.observe(sezione);
+      });
+    }
+  }
 
   /* --- il prospetto ------------------------------------------------------
      Griglia di esempio con dati inventati: mostra la forma del problema —

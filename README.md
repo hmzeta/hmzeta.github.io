@@ -14,17 +14,53 @@ python3 -m http.server 8000
 ```
 index.html                     home, italiano
 turni-guardia-medica.html      scheda progetto, italiano
+404.html                       pagina non trovata, servita da GitHub Pages
 en/                            le stesse due pagine in inglese
 assets/css/site.css            gettoni di colore e tipografia, impianto, componenti
-assets/js/site.js              tema, prospetto di apertura, modulo dei contatti
+assets/js/site.js              tema, testata, prospetto di apertura, modulo dei contatti
 assets/fonts/                  caratteri self-hosted, sottoinsieme latino
 ```
+
+La 404 usa indirizzi assoluti: GitHub Pages la serve per qualsiasi percorso
+sbagliato, anche annidato, dove i relativi non tornerebbero.
 
 Le due lingue sono pagine separate, non testi scambiati da JavaScript: si indicizzano
 entrambe e funzionano anche a JavaScript spento.
 
 Il prospetto in apertura è scritto nell'HTML con uno stato di partenza. JavaScript lo
 rigenera e lo anima; senza JavaScript resta la griglia dell'HTML.
+
+## Impianto della pagina
+
+L'apertura è una griglia di tre pezzi: occhiello e titolo sfondano tutta la larghezza,
+sotto si aprono la colonna del testo e quella del prospetto. Il titolo largo sta su due
+righe, e insieme ai tasti e al prospetto entra nel primo schermo.
+
+I tre progetti stanno in tre celle: il primo prende la riga intera e si apre a sua volta
+in due colonne (il racconto a sinistra, numeri, tecnologie e collegamenti a destra), gli
+altri due si dividono la riga sotto.
+
+`.targhette` è una voce per elemento, non una stringa separata da punti in mezzo: la
+stessa forma serve alle tecnologie di ogni progetto e alle competenze.
+
+Nel percorso e nella formazione il filetto è uno solo, sopra il gruppo. A separare le
+tappe è lo spazio; `.tappa--ora` segna in verde quella in corso.
+
+Due raggi soli: 2px per quello che contiene o si preme, 1px per le caselle della griglia
+e le pastiglie della legenda.
+
+## Testata e movimento
+
+La testata resta agganciata in alto da 40rem in su, e da 62rem mostra le sezioni della
+pagina: quella che si sta leggendo è segnata con `aria-current`. La sua altezza la misura
+`site.js` e la scrive in `--testata-h`, così i salti agli ancoraggi e le targhette di
+sezione si fermano sotto e non dietro.
+
+Le sezioni entrano scorrendo. L'attributo `data-anima` lo mette il copione in testa alla
+pagina, prima del primo disegno, e solo se il browser sa osservare gli incroci e nessuno
+ha chiesto meno movimento: senza quell'attributo il foglio di stile non nasconde niente,
+quindi a JavaScript spento la pagina resta intera. Quello che è già nello schermo al
+caricamento si scopre subito, senza aspettare il primo giro dell'osservatore.
 
 ## Il tema
 

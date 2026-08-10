@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hamza Ettalibi — Junior full stack developer, Modena</title>
+<title>Hamza Ettalibi - Junior full stack developer, Modena</title>
 <meta name="description" content="Junior full stack developer a Modena. Lavoro su gestionali web in produzione con Laravel, React e Angular, e ho portato in produzione l'applicazione che genera i turni di un distretto di guardia medica.">
 <link rel="canonical" href="https://hmzeta.github.io/">
 <link rel="alternate" hreflang="it" href="https://hmzeta.github.io/">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:url" content="https://hmzeta.github.io/">
-<meta property="og:title" content="Hamza Ettalibi — Junior full stack developer">
+<meta property="og:title" content="Hamza Ettalibi - Junior full stack developer">
 <meta property="og:description" content="Scrivo software per problemi che ho visto da vicino. Gestionali web in produzione, e un'applicazione che genera i turni di un distretto di guardia medica.">
 <meta property="og:image" content="https://hmzeta.github.io/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,6 +23,9 @@
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icona.png">
+
+<meta name="theme-color" content="#eef1f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10161a" media="(prefers-color-scheme: dark)">
 
 <link rel="preload" href="assets/fonts/archivo-exp.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sourceserif4.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,6 +41,16 @@
         : window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.dataset.tema = scuro ? 'scuro' : 'chiaro';
     } catch (e) {}
+
+    /* Le sezioni entrano scorrendo solo se il browser sa osservare gli
+       incroci e nessuno ha chiesto meno movimento. L'attributo si mette qui,
+       prima del primo disegno: dopo si vedrebbe la pagina sparire. */
+    if (
+      'IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      document.documentElement.setAttribute('data-anima', '');
+    }
   })();
 </script>
 
@@ -69,6 +82,11 @@
 <header class="testata">
   <div class="wrap testata__riga">
     <a class="marchio" href="/">Hamza Ettalibi</a>
+    <nav class="mappa" data-mappa aria-label="Sezioni della pagina">
+      <a href="#progetti">Progetti</a>
+      <a href="#lavoro">Lavoro</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
     <div class="strumenti">
       <p class="lingua">
         <span aria-current="true">IT</span>
@@ -88,17 +106,14 @@
   <!-- apertura -->
   <div class="wrap">
     <div class="apertura">
-      <div>
-        <p class="etichetta apertura__occhiello">
-          <span class="pallino" aria-hidden="true"></span>
-          Junior full stack developer · Modena
-        </p>
-        <h1>Scrivo software per problemi che ho visto da vicino.</h1>
+      <p class="etichetta apertura__occhiello">Junior full stack developer · Modena</p>
+
+      <h1 class="apertura__titolo">Scrivo software per problemi che ho visto da vicino.</h1>
+
+      <div class="apertura__colonna">
         <p class="apertura__testo">
-          Di giorno lavoro su gestionali web in produzione — Laravel e React da una parte,
-          Angular dall'altra — per clienti che li usano ogni giorno. Fuori dall'orario ho
-          progettato e portato in produzione <strong>l'applicazione che genera i turni di un
-          distretto di guardia medica</strong>, al posto di un foglio Excel compilato a mano.
+          Gestionali web in produzione di giorno. Fuori orario, <strong>l'applicazione che
+          genera i turni di un distretto di guardia medica</strong>.
         </p>
         <div class="azioni">
           <a class="tasto" href="#contatti">Scrivimi</a>
@@ -133,7 +148,9 @@
         </ul>
 
         <p class="prospetto__conti" data-conti aria-live="polite">
-          <span><b data-conto="coperto">29</b> coperti · <b data-conto="scoperto">2</b> scoperti · <b data-conto="chiusa">4</b> chiuse</span>
+          <span><b data-conto="coperto">29</b> coperti</span>
+          <span><b data-conto="scoperto">2</b> scoperti</span>
+          <span><b data-conto="chiusa">4</b> chiuse</span>
           <span>35 caselle</span>
         </p>
 
@@ -158,7 +175,9 @@
           <div class="ritratto__testo">
             <p>
               Sono laureando in Informatica all'Università di Modena e Reggio Emilia e lavoro
-              come junior full stack developer in TAG DATA, a Carpi.
+              come junior full stack developer in TAG DATA, a Carpi: gestionali web in
+              produzione, Laravel e React da una parte, Angular dall'altra, per clienti che li
+              usano ogni giorno.
             </p>
             <p>
               Prima di programmare ho fatto due anni di controllo qualità nel biomedicale. Mi ha
@@ -177,7 +196,7 @@
     <div class="tacche" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
     <!-- progetti -->
-    <section class="sezione" aria-labelledby="t-progetti">
+    <section class="sezione" id="progetti" aria-labelledby="t-progetti">
       <h2 class="targa" id="t-progetti">Progetti</h2>
       <div class="sezione__corpo">
         <ul class="progetti">
@@ -198,7 +217,9 @@
               <li><b>176</b> test automatici</li>
               <li>in uso da <b>agosto 2026</b></li>
             </ul>
-            <p class="pila">Next.js · React · Supabase (PostgreSQL) · Vercel · Node.js</p>
+            <ul class="targhette">
+              <li>Next.js</li><li>React</li><li>Supabase (PostgreSQL)</li><li>Vercel</li><li>Node.js</li>
+            </ul>
             <p class="collegamenti">
               <a href="turni-guardia-medica.html">Scheda del progetto</a>
               <a href="https://turni-guardia-medica.vercel.app" rel="noopener">Applicazione</a>
@@ -214,7 +235,7 @@
               un'aula libera del tipo richiesto, verificata su tutte le ore della fascia.
               Gerarchia di classi astratte, contenitore generico, salvataggio su thread separato.
             </p>
-            <p class="pila">Java · Swing</p>
+            <ul class="targhette"><li>Java</li><li>Swing</li></ul>
             <p class="collegamenti">
               <a href="https://github.com/hmzeta/gestione-aule-java" rel="noopener">Codice</a>
             </p>
@@ -228,7 +249,7 @@
               Snake senza game engine: ciclo di gioco, gestione dell'input e rendering scritti a
               mano, per capire da vicino come sta insieme un programma che disegna a schermo.
             </p>
-            <p class="pila">C++ · SDL2</p>
+            <ul class="targhette"><li>C++</li><li>SDL2</li></ul>
             <p class="collegamenti">
               <a href="https://github.com/hmzeta/snake-sdl2" rel="noopener">Codice</a>
             </p>
@@ -241,39 +262,39 @@
     <div class="tacche" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
     <!-- percorso -->
-    <section class="sezione" aria-labelledby="t-lavoro">
+    <section class="sezione" id="lavoro" aria-labelledby="t-lavoro">
       <h2 class="targa" id="t-lavoro">Lavoro</h2>
       <div class="sezione__corpo">
         <ul class="percorso">
-          <li class="tappa">
-            <p class="tappa__quando">mag 2026 — oggi</p>
+          <li class="tappa tappa--ora">
+            <p class="tappa__quando">mag 2026, in corso</p>
             <p class="tappa__cosa">
               <b>Junior full stack developer</b>
-              <span>TAG DATA Srl — Carpi (MO). Gestionali web in produzione: manutenzione
+              <span>TAG DATA Srl, Carpi (MO). Gestionali web in produzione: manutenzione
               evolutiva e correttiva, nuove funzionalità concordate con il cliente, interventi su
               codebase legacy, deploy su AWS EC2 e test con PHPUnit.</span>
             </p>
           </li>
           <li class="tappa">
-            <p class="tappa__quando">set 2022 — set 2023</p>
+            <p class="tappa__quando">set 2022 - set 2023</p>
             <p class="tappa__cosa">
               <b>Addetto controllo qualità prodotti biomedicali</b>
-              <span>Elcam Medical — Carpi (MO). Controllo qualità su dispositivi medici e
+              <span>Elcam Medical, Carpi (MO). Controllo qualità su dispositivi medici e
               gestione delle non conformità.</span>
             </p>
           </li>
           <li class="tappa">
-            <p class="tappa__quando">mar 2022 — giu 2022</p>
+            <p class="tappa__quando">mar 2022 - giu 2022</p>
             <p class="tappa__cosa">
               <b>Tirocinante ufficio sicurezza e ambiente</b>
-              <span>Fresenius Kabi Italia — Mirandola (MO).</span>
+              <span>Fresenius Kabi Italia, Mirandola (MO).</span>
             </p>
           </li>
           <li class="tappa">
-            <p class="tappa__quando">set 2021 — ott 2021</p>
+            <p class="tappa__quando">set 2021 - ott 2021</p>
             <p class="tappa__cosa">
               <b>Tirocinante quality assurance</b>
-              <span>Dinamica Generale — Poggio Rusco (MN). Validazioni di processo, di macchine
+              <span>Dinamica Generale, Poggio Rusco (MN). Validazioni di processo, di macchine
               e di software.</span>
             </p>
           </li>
@@ -285,34 +306,34 @@
       <h2 class="targa" id="t-formazione">Formazione</h2>
       <div class="sezione__corpo">
         <ul class="percorso">
-          <li class="tappa">
-            <p class="tappa__quando">2023 — 2026</p>
+          <li class="tappa tappa--ora">
+            <p class="tappa__quando">2023 - 2026</p>
             <p class="tappa__cosa">
               <b>Laurea triennale in Scienze e Tecnologie Informatiche (L-31)</b>
-              <span>Università degli Studi di Modena e Reggio Emilia — conseguimento previsto
+              <span>Università degli Studi di Modena e Reggio Emilia. Conseguimento previsto
               dicembre 2026.</span>
             </p>
           </li>
           <li class="tappa">
             <p class="tappa__quando">2025</p>
             <p class="tappa__cosa">
-              <b>Umana Academy ICT — Software Developer per l'Industria</b>
+              <b>Umana Academy ICT, Software Developer per l'Industria</b>
               <span>Due mesi su sviluppo software e logica di programmazione, con progetti in
               team.</span>
             </p>
           </li>
           <li class="tappa">
-            <p class="tappa__quando">2020 — 2022</p>
+            <p class="tappa__quando">2020 - 2022</p>
             <p class="tappa__cosa">
               <b>Diploma di Tecnico Superiore Biomedicale</b>
-              <span>ITS «Nuove Tecnologie della Vita» — Mirandola (MO).</span>
+              <span>ITS «Nuove Tecnologie della Vita», Mirandola (MO).</span>
             </p>
           </li>
           <li class="tappa">
             <p class="tappa__quando">2017</p>
             <p class="tappa__cosa">
               <b>Diploma di Liceo Scientifico, opzione Scienze Applicate</b>
-              <span>Istituto Corni — Modena.</span>
+              <span>Istituto Corni, Modena.</span>
             </p>
           </li>
         </ul>
@@ -328,27 +349,51 @@
         <dl class="competenze">
           <div class="competenza">
             <dt class="tappa__quando">Linguaggi</dt>
-            <dd>PHP · JavaScript · TypeScript · Java · Python · C/C++ · SQL</dd>
+            <dd>
+              <ul class="targhette">
+                <li>PHP</li><li>JavaScript</li><li>TypeScript</li><li>Java</li><li>Python</li><li>C/C++</li><li>SQL</li>
+              </ul>
+            </dd>
           </div>
           <div class="competenza">
             <dt class="tappa__quando">Framework</dt>
-            <dd>Laravel · React · Angular · Next.js · Inertia.js · Django · Node.js</dd>
+            <dd>
+              <ul class="targhette">
+                <li>Laravel</li><li>React</li><li>Angular</li><li>Next.js</li><li>Inertia.js</li><li>Django</li><li>Node.js</li>
+              </ul>
+            </dd>
           </div>
           <div class="competenza">
             <dt class="tappa__quando">Database</dt>
-            <dd>MySQL · PostgreSQL (Supabase) · SQLite</dd>
+            <dd>
+              <ul class="targhette">
+                <li>MySQL</li><li>PostgreSQL (Supabase)</li><li>SQLite</li>
+              </ul>
+            </dd>
           </div>
           <div class="competenza">
             <dt class="tappa__quando">Infrastruttura</dt>
-            <dd>Docker · AWS EC2 · Linux · Git · Vite · Vercel</dd>
+            <dd>
+              <ul class="targhette">
+                <li>Docker</li><li>AWS EC2</li><li>Linux</li><li>Git</li><li>Vite</li><li>Vercel</li>
+              </ul>
+            </dd>
           </div>
           <div class="competenza">
             <dt class="tappa__quando">Test e metodo</dt>
-            <dd>PHPUnit · test automatici · documentazione tecnica · code review</dd>
+            <dd>
+              <ul class="targhette">
+                <li>PHPUnit</li><li>test automatici</li><li>documentazione tecnica</li><li>code review</li>
+              </ul>
+            </dd>
           </div>
           <div class="competenza">
             <dt class="tappa__quando">Lingue</dt>
-            <dd>Italiano (madrelingua) · Arabo (madrelingua) · Inglese (B2/C1)</dd>
+            <dd>
+              <ul class="targhette">
+                <li>Italiano (madrelingua)</li><li>Arabo (madrelingua)</li><li>Inglese (B2/C1)</li>
+              </ul>
+            </dd>
           </div>
         </dl>
       </div>
@@ -377,7 +422,7 @@
             </li>
             <li class="recapito">
               <span class="etichetta">Dove sono</span>
-              <span>Modena, Italia — disponibile in zona e da remoto</span>
+              <span>Modena, Italia. Disponibile in zona e da remoto.</span>
             </li>
           </ul>
 
@@ -428,7 +473,7 @@
 
 <footer class="chiusura">
   <div class="wrap chiusura__riga">
-    <span>© <span data-anno>2026</span> Hamza Ettalibi — Modena</span>
+    <span>© <span data-anno>2026</span> Hamza Ettalibi, Modena</span>
     <span>
       <a href="https://github.com/hmzeta/hmzeta.github.io" rel="noopener">Codice di questo sito</a>
     </span>

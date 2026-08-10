@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="it" data-tema="chiaro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagina non trovata - Hamza Ettalibi</title>
+<meta name="description" content="L'indirizzo non esiste su hmzeta.github.io. Da qui si torna alla home.">
+<meta name="robots" content="noindex, follow">
+
+<!-- Indirizzi assoluti: GitHub Pages serve questa pagina per qualsiasi
+     percorso sbagliato, anche annidato, dove i relativi non tornerebbero. -->
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icona.png">
+
+<meta name="theme-color" content="#eef1f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10161a" media="(prefers-color-scheme: dark)">
+
+<link rel="preload" href="/assets/fonts/archivo-exp.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/sourceserif4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+
+<script>
+  (function () {
+    try {
+      var salvato = localStorage.getItem('tema');
+      var scuro = salvato
+        ? salvato === 'scuro'
+        : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.tema = scuro ? 'scuro' : 'chiaro';
+    } catch (e) {}
+  })();
+</script>
+</head>
+
+<body>
+<a class="salta" href="#principale">Salta al contenuto</a>
+
+<header class="testata">
+  <div class="wrap testata__riga">
+    <a class="marchio" href="/">Hamza Ettalibi</a>
+    <div class="strumenti">
+      <button type="button" class="bottoncino" data-tema-tasto="Cambia tema" aria-pressed="false">
+        <span data-tema-segno aria-hidden="true">☀</span>
+        <span>Tema</span>
+      </button>
+      <a class="bottoncino" href="/assets/cv-hamza-ettalibi.pdf" download>CV ↓</a>
+    </div>
+  </div>
+</header>
+
+<main id="principale">
+  <div class="wrap">
+    <div class="perso">
+
+      <div>
+        <p class="etichetta">Errore 404</p>
+        <h1>Questa casella è scoperta.</h1>
+        <p class="scheda__sommario">
+          L'indirizzo che hai aperto non esiste su questo sito. Può darsi che una pagina
+          abbia cambiato nome, o che il collegamento sia stato copiato a metà.
+        </p>
+        <p class="collegamenti collegamenti--staccati">
+          <a href="/">Home</a>
+          <a href="/#progetti">Progetti</a>
+          <a href="/#contatti">Contatti</a>
+        </p>
+        <p class="perso__anche" lang="en">
+          Page not found. <a href="/en/">Go to the English home page</a>.
+        </p>
+      </div>
+
+      <!-- lo stesso motivo dell'apertura, ridotto: una casella sola resta da coprire -->
+      <figure class="prospetto">
+        <figcaption class="prospetto__cima">
+          <span class="etichetta">Prospetto</span>
+        </figcaption>
+
+        <div role="img" aria-label="Griglia di tre settimane per sette giorni: una casella sola risulta scoperta.">
+          <div class="prospetto__giorni" aria-hidden="true">
+            <span>L</span><span>M</span><span>M</span><span>G</span><span>V</span><span>S</span><span>D</span>
+          </div>
+          <div class="prospetto__celle">
+            <div class="cella" data-stato="coperto"></div><div class="cella" data-stato="coperto"></div><div class="cella" data-stato="coperto"></div><div class="cella" data-stato="coperto"></div><div class="cella" data-stato="coperto"></div><div class="cella" data-stato="chiusa"></div><div class="cella" data-stato="coperto"></div>
+            <div class="cella" data-stato="coperto"></div><div class="cella" data-stato="coperto"></div><div class="cella" data-stato="coperto"></div><div class="cella" data-stato="scoperto"></div><div class="cella" data-stato="coperto"></div><div class="cella" data-stato="chiusa"></div><div class="cella" data-stato="coperto"></div>
+            <div class="cella" data-stato="coperto"></div><div class="cella" data-stato="coperto"></div><div class="cella" data-stato="coperto"></div><div class="cella" data-stato="coperto"></div><div class="cella" data-stato="coperto"></div><div class="cella" data-stato="chiusa"></div><div class="cella" data-stato="coperto"></div>
+          </div>
+        </div>
+
+        <ul class="legenda">
+          <li><span class="pastiglia pastiglia--coperto" aria-hidden="true"></span> coperto</li>
+          <li><span class="pastiglia pastiglia--scoperto" aria-hidden="true"></span> scoperto</li>
+          <li><span class="pastiglia pastiglia--chiusa" aria-hidden="true"></span> sede chiusa</li>
+        </ul>
+      </figure>
+
+    </div>
+  </div>
+</main>
+
+<footer class="chiusura">
+  <div class="wrap chiusura__riga">
+    <span>© <span data-anno>2026</span> Hamza Ettalibi, Modena</span>
+    <span><a href="/">Torna alla home</a></span>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
